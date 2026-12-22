@@ -38,12 +38,43 @@
     .fog-bg {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background:
         radial-gradient(ellipse 60% 50% at 15% 15%, rgba(56, 68, 86, 0.26), transparent 70%),
         radial-gradient(ellipse 50% 55% at 85% 80%, rgba(38, 46, 58, 0.30), transparent 70%),
         linear-gradient(180deg, #0d1016 0%, #090b0f 100%);
+    }
+
+    /* Faded background lyrics */
+    .bg-lyrics {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 40px 40px calc(var(--sidebar-w) + 40px);
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .bg-lyrics span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 4.5vw, 62px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: rgba(180, 194, 214, 0.08);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      opacity: 0;
+      transform: translateY(8px);
+      max-width: 900px;
+    }
+
+    .bg-lyrics span.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -121,10 +152,40 @@
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .side-footer a:hover { color: #e2e7ef; }
+
+    /* Minimal music toggle */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0;
+      transition: color 0.15s;
+      text-align: left;
+    }
+
+    .music-btn:hover,
+    .music-btn.playing {
+      color: #e2e7ef;
+    }
+
+    .music-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .music-btn.playing .music-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
 
     /* Mobile Header */
     .mobile-bar {
@@ -328,6 +389,7 @@
 
     @media (max-width: 820px) {
       .shell { grid-template-columns: 1fr; }
+      .bg-lyrics { padding: 24px; }
       .sidebar {
         display: none;
         position: fixed;
@@ -349,6 +411,11 @@
 </head>
 <body>
   <div class="fog-bg" aria-hidden="true"></div>
+  <div class="bg-lyrics" aria-hidden="true">
+    <span id="lyricLine"></span>
+  </div>
+  <!-- Put song.mp3 in the same folder as index.html on GitHub Pages -->
+  <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
 
   <header class="mobile-bar">
     <a class="brand" href="#home" data-nav="home"><span class="brand-dot"></span>D35_4</a>
@@ -367,6 +434,10 @@
         </nav>
       </div>
       <div class="side-footer">
+        <button class="music-btn" id="musicBtn" type="button">
+          <span class="music-dot"></span>
+          <span id="musicLabel">Play music</span>
+        </button>
         <span>Canada</span>
         <a href="https://github.com/D3544" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
@@ -493,6 +564,59 @@
     if (['home', 'about', 'work', 'contact'].includes(initial)) {
       showPage(initial);
     }
+
+    // Background Music & Synced Lyrics
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    const lyricLine = document.getElementById('lyricLine');
+
+    // Replace these timestamps (in seconds) and lines with your song's lyrics
+    const lyrics = [
+      { time: 0,  text: "" },
+      { time: 5,  text: "First line of the song" },
+      { time: 11, text: "Second line fades in here" },
+      { time: 18, text: "Third line in the background" },
+      { time: 25, text: "" }
+    ];
+
+    let currentText = null;
+    audio.volume = 0.35; // Soft background volume (0.0 to 1.0)
+
+    musicBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        musicBtn.classList.add('playing');
+        musicLabel.textContent = 'Pause music';
+      } else {
+        audio.pause();
+        musicBtn.classList.remove('playing');
+        musicLabel.textContent = 'Play music';
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const t = audio.currentTime;
+      let active = "";
+
+      for (let i = 0; i < lyrics.length; i++) {
+        if (t >= lyrics[i].time) {
+          active = lyrics[i].text;
+        } else {
+          break;
+        }
+      }
+
+      if (active !== currentText) {
+        currentText = active;
+        lyricLine.classList.remove('show');
+
+        setTimeout(() => {
+          lyricLine.textContent = active;
+          if (active) lyricLine.classList.add('show');
+        }, 250);
+      }
+    });
   </script>
 </body>
 </html>
