@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#08090c">
   <meta name="description" content="D35_4 — independent developer building websites, Minecraft systems and digital experiences.">
   <title>D35_4 — Developer & Digital Creator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,14 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c0c0c;
-      --surface: #121212;
-      --line: #242424;
-      --line-strong: #3a3a3a;
-      --text: #e8e6e1;
-      --muted: #8a8880;
-      --accent: #e8a838;
-      --accent-dim: rgba(232, 168, 56, 0.12);
+      --bg: #08090c;
+      --glass: rgba(16, 19, 25, 0.52);
+      --glass-hover: rgba(24, 28, 36, 0.68);
+      --line: rgba(140, 155, 175, 0.14);
+      --line-strong: rgba(140, 155, 175, 0.28);
+      --text: #b8bec8;
+      --muted: #5c6470;
+      --accent: #6c7f96;
+      --accent-soft: rgba(108, 127, 150, 0.16);
       --sidebar-w: 250px;
     }
 
@@ -32,6 +33,19 @@
       font-size: 13px;
       line-height: 1.65;
       overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle overcast fog backdrop so the frosted glass reads clearly */
+    .fog-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 15% 20%, rgba(58, 70, 86, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 50% at 85% 75%, rgba(40, 48, 60, 0.34), transparent 70%),
+        linear-gradient(180deg, #0b0d12 0%, #07080b 60%, #050608 100%);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -44,13 +58,15 @@
       min-height: 100vh;
     }
 
-    /* Fixed Left Sidebar */
+    /* Fixed Left Frosted Sidebar */
     .sidebar {
       position: sticky;
       top: 0;
       height: 100vh;
       border-right: 1px solid var(--line);
-      background: var(--bg);
+      background: rgba(10, 12, 16, 0.6);
+      -webkit-backdrop-filter: blur(22px) saturate(90%);
+      backdrop-filter: blur(22px) saturate(90%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -66,13 +82,15 @@
       font-weight: 800;
       font-size: 20px;
       letter-spacing: -0.04em;
+      color: #c8cdd6;
     }
 
     .brand-box {
       width: 28px;
       height: 28px;
-      background: var(--accent);
-      color: #0c0c0c;
+      background: rgba(108, 127, 150, 0.22);
+      border: 1px solid var(--line-strong);
+      color: #c8cdd6;
       display: grid;
       place-items: center;
       font-size: 15px;
@@ -91,10 +109,11 @@
     }
 
     .status-sq {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       background: var(--accent);
       display: inline-block;
+      opacity: 0.85;
     }
 
     .side-nav {
@@ -118,7 +137,7 @@
     }
 
     .side-nav a span.num {
-      color: var(--line-strong);
+      color: rgba(140, 155, 175, 0.25);
       font-size: 10px;
     }
 
@@ -142,7 +161,7 @@
       gap: 6px;
     }
 
-    .side-footer a:hover { color: var(--accent); }
+    .side-footer a:hover { color: #c8cdd6; }
 
     /* Mobile Header */
     .mobile-bar {
@@ -150,7 +169,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--bg);
+      background: rgba(10, 12, 16, 0.72);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
       padding: 14px 20px;
       justify-content: space-between;
@@ -158,9 +179,7 @@
     }
 
     /* Main Content */
-    main {
-      min-width: 0;
-    }
+    main { min-width: 0; }
 
     section {
       border-bottom: 1px solid var(--line);
@@ -199,11 +218,12 @@
       font-weight: 800;
       max-width: 900px;
       margin-bottom: 32px;
+      color: #cfd4dc;
     }
 
     h1 .outline {
       color: transparent;
-      -webkit-text-stroke: 1.5px var(--text);
+      -webkit-text-stroke: 1.5px var(--accent);
     }
 
     .hero-bottom {
@@ -236,41 +256,46 @@
       letter-spacing: 0.08em;
       font-weight: 600;
       border: 1px solid var(--line-strong);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      transition: transform 0.12s, background 0.15s, color 0.15s, border-color 0.15s;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
     }
 
     .btn:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 3px 3px 0 var(--accent);
+      background: var(--glass-hover);
+      box-shadow: 3px 3px 0 rgba(108, 127, 150, 0.35);
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #0c0c0c;
+      background: rgba(108, 127, 150, 0.28);
+      color: #e2e6ed;
       border-color: var(--accent);
     }
 
     .btn-primary:hover {
-      box-shadow: 3px 3px 0 var(--text);
+      background: rgba(108, 127, 150, 0.42);
+      box-shadow: 3px 3px 0 rgba(184, 190, 200, 0.25);
     }
 
-    /* About */
+    /* About Frosted Grid */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border: 1px solid var(--line);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px) saturate(85%);
+      backdrop-filter: blur(18px) saturate(85%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
     }
 
-    .about-col {
-      padding: 36px;
-    }
+    .about-col { padding: 36px; }
 
-    .about-col + .about-col {
-      border-left: 1px solid var(--line);
-    }
+    .about-col + .about-col { border-left: 1px solid var(--line); }
 
     h2 {
       font-family: 'Syne', sans-serif;
@@ -278,6 +303,7 @@
       letter-spacing: -0.04em;
       line-height: 1.05;
       margin-bottom: 28px;
+      color: #c8cdd6;
     }
 
     .about-col h3 {
@@ -285,12 +311,10 @@
       font-size: 20px;
       margin-bottom: 14px;
       letter-spacing: -0.02em;
+      color: #c0c6d0;
     }
 
-    .about-col p {
-      color: var(--muted);
-      line-height: 1.85;
-    }
+    .about-col p { color: var(--muted); line-height: 1.85; }
 
     .skill-list {
       margin-top: 24px;
@@ -301,16 +325,20 @@
 
     .skill-tag {
       border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.02);
       padding: 6px 10px;
       font-size: 11px;
-      color: var(--text);
+      color: #9ba3b0;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
-    /* Projects Ledger */
+    /* Projects Frosted Ledger */
     .project-list {
-      border-top: 1px solid var(--line);
+      border: 1px solid var(--line);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px) saturate(85%);
+      backdrop-filter: blur(18px) saturate(85%);
     }
 
     .project-row {
@@ -318,27 +346,26 @@
       grid-template-columns: 60px 1.2fr 1.6fr auto;
       gap: 24px;
       align-items: baseline;
-      padding: 28px 16px;
+      padding: 28px 20px;
       border-bottom: 1px solid var(--line);
       transition: background 0.15s, padding-left 0.15s;
     }
 
+    .project-row:last-child { border-bottom: none; }
+
     .project-row:hover {
-      background: var(--surface);
-      padding-left: 24px;
+      background: var(--glass-hover);
+      padding-left: 28px;
     }
 
-    .project-idx {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .project-idx { color: var(--accent); font-size: 12px; font-weight: 600; }
 
     .project-title {
       font-family: 'Syne', sans-serif;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.03em;
+      color: #c8cdd6;
     }
 
     .project-meta {
@@ -351,11 +378,7 @@
       margin-top: 4px;
     }
 
-    .project-desc {
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.75;
-    }
+    .project-desc { color: var(--muted); font-size: 12.5px; line-height: 1.75; }
 
     .project-tags {
       display: flex;
@@ -366,28 +389,29 @@
 
     .project-tags span {
       border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
       padding: 4px 8px;
       font-size: 10px;
       color: var(--muted);
       text-transform: uppercase;
     }
 
-    /* Contact */
+    /* Contact Frosted Box */
     .contact-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 32px;
       flex-wrap: wrap;
-      background: var(--surface);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(20px) saturate(85%);
+      backdrop-filter: blur(20px) saturate(85%);
       border: 1px solid var(--line-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
       padding: clamp(28px, 4vw, 52px);
     }
 
-    .contact-box p {
-      color: var(--muted);
-      max-width: 480px;
-    }
+    .contact-box p { color: var(--muted); max-width: 480px; }
 
     /* Footer */
     footer {
@@ -402,7 +426,7 @@
       letter-spacing: 0.06em;
     }
 
-    footer a:hover { color: var(--accent); }
+    footer a:hover { color: #c8cdd6; }
 
     /* Responsive */
     @media (max-width: 960px) {
@@ -427,6 +451,7 @@
   </style>
 </head>
 <body>
+  <div class="fog-bg" aria-hidden="true"></div>
 
   <header class="mobile-bar">
     <a class="brand" href="#home"><span class="brand-box">D</span><span>D35_4</span></a>
