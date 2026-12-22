@@ -299,6 +299,47 @@
       color: #eef1f6;
     }
 
+    /* Random Fact Box on Home */
+    .fact-box {
+      margin-top: 40px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      max-width: 560px;
+    }
+
+    .fact-label {
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .fact-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Subtle typing cursor */
+    .typing::after {
+      content: '▍';
+      margin-left: 2px;
+      color: var(--accent);
+      font-size: 0.85em;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
     /* Clean Frosted Card */
     .panel {
       margin-top: 28px;
@@ -446,31 +487,38 @@
     <main>
       <!-- HOME -->
       <section class="page active" id="page-home">
-        <div class="eyebrow">Independent developer</div>
-        <h1>Turning ideas into quiet, thoughtful digital work.</h1>
-        <p class="lead">
+        <div class="eyebrow" data-type>Independent developer</div>
+        <h1 data-type>Turning ideas into quiet, thoughtful digital work.</h1>
+        <p class="lead" data-type>
           I'm D35_4 — building clean websites, custom Minecraft systems, and polished interfaces focused on the details that make a project feel complete.
         </p>
         <div class="actions">
           <button class="btn btn-primary" data-nav="work">View work →</button>
           <button class="btn" data-nav="contact">Get in touch</button>
         </div>
+
+        <div class="fact-box">
+          <div>
+            <div class="fact-label" id="factCategory">Fact</div>
+            <div class="fact-text" id="factText"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ABOUT -->
       <section class="page" id="page-about">
-        <div class="eyebrow">About</div>
-        <h2>A little about what I do.</h2>
-        <p class="lead">A mix of technical structure and minimal visual design, from first concept to finished experience.</p>
+        <div class="eyebrow" data-type>About</div>
+        <h2 data-type>A little about what I do.</h2>
+        <p class="lead" data-type>A mix of technical structure and minimal visual design, from first concept to finished experience.</p>
 
         <div class="panel">
-          <h3>Development with purpose</h3>
-          <p>I build websites and Minecraft projects focused on clean structure, useful features, and a calm, finished result. I enjoy turning rough ideas into things people actually use.</p>
+          <h3 data-type>Development with purpose</h3>
+          <p data-type>I build websites and Minecraft projects focused on clean structure, useful features, and a calm, finished result. I enjoy turning rough ideas into things people actually use.</p>
         </div>
 
         <div class="panel">
-          <h3>Focus & tools</h3>
-          <p>Front-end web development, Minecraft Skript systems, plugin configuration, and interface design.</p>
+          <h3 data-type>Focus & tools</h3>
+          <p data-type>Front-end web development, Minecraft Skript systems, plugin configuration, and interface design.</p>
           <div class="skills">
             <span class="tag">HTML / CSS</span>
             <span class="tag">JavaScript</span>
@@ -483,43 +531,43 @@
 
       <!-- WORK -->
       <section class="page" id="page-work">
-        <div class="eyebrow">Selected Work</div>
-        <h2>Projects & creations.</h2>
-        <p class="lead">A quiet index of what I've been building lately.</p>
+        <div class="eyebrow" data-type>Selected Work</div>
+        <h2 data-type>Projects & creations.</h2>
+        <p class="lead" data-type>A quiet index of what I've been building lately.</p>
 
         <div class="work-list">
           <article class="work-item">
-            <h3>Pie SMP</h3>
-            <span class="work-cat">Minecraft / Community</span>
-            <p>A survival multiplayer project featuring custom gameplay systems, items, economy mechanics, and community-focused updates.</p>
+            <h3 data-type>Pie SMP</h3>
+            <span class="work-cat" data-type>Minecraft / Community</span>
+            <p data-type>A survival multiplayer project featuring custom gameplay systems, items, economy mechanics, and community-focused updates.</p>
           </article>
           <article class="work-item">
-            <h3>Web Experiences</h3>
-            <span class="work-cat">Web / Interface</span>
-            <p>Responsive websites and interfaces built around clear layouts, restrained visuals, and considered details.</p>
+            <h3 data-type>Web Experiences</h3>
+            <span class="work-cat" data-type>Web / Interface</span>
+            <p data-type>Responsive websites and interfaces built around clear layouts, restrained visuals, and considered details.</p>
           </article>
           <article class="work-item">
-            <h3>Custom MC Systems</h3>
-            <span class="work-cat">Minecraft / Tools</span>
-            <p>Gameplay features, menus, custom item mechanics, and server tools designed for Minecraft communities.</p>
+            <h3 data-type>Custom MC Systems</h3>
+            <span class="work-cat" data-type>Minecraft / Tools</span>
+            <p data-type>Gameplay features, menus, custom item mechanics, and server tools designed for Minecraft communities.</p>
           </article>
           <article class="work-item">
-            <h3>Digital Design</h3>
-            <span class="work-cat">Creative / Branding</span>
-            <p>Visual concepts and clean user interfaces for personal projects, communities, and online experiences.</p>
+            <h3 data-type>Digital Design</h3>
+            <span class="work-cat" data-type>Creative / Branding</span>
+            <p data-type>Visual concepts and clean user interfaces for personal projects, communities, and online experiences.</p>
           </article>
         </div>
       </section>
 
       <!-- CONTACT -->
       <section class="page" id="page-contact">
-        <div class="eyebrow">Contact</div>
-        <h2>Have an idea? Let's build.</h2>
-        <p class="lead">Open to projects, collaborations, or just connecting.</p>
+        <div class="eyebrow" data-type>Contact</div>
+        <h2 data-type>Have an idea? Let's build.</h2>
+        <p class="lead" data-type>Open to projects, collaborations, or just connecting.</p>
 
         <div class="panel">
-          <h3>Reach out</h3>
-          <p>The fastest way to get in touch is via GitHub or email.</p>
+          <h3 data-type>Reach out</h3>
+          <p data-type>The fastest way to get in touch is via GitHub or email.</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/D3544" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="btn" href="mailto:hello@example.com">Email me ↗</a>
@@ -536,13 +584,124 @@
     const pages = document.querySelectorAll('.page');
     const sideButtons = document.querySelectorAll('.side-nav button');
 
+    // Save original text for every [data-type] element
+    document.querySelectorAll('[data-type]').forEach(el => {
+      el.dataset.originalText = el.textContent.trim().replace(/\s+/g, ' ');
+    });
+
+    // Original random Minecraft & Coding facts
+    const facts = [
+      { cat: 'Minecraft', text: 'Creepers were originally a coding accident when Notch swapped the height and length of a pig model.' },
+      { cat: 'Minecraft', text: 'Ghast sound effects were created from recordings of C418’s cat being woken up.' },
+      { cat: 'Minecraft', text: 'A single Minecraft day lasts 20 real-world minutes, running at 20 ticks per second.' },
+      { cat: 'Minecraft', text: 'The Far Lands were caused by a floating-point precision overflow roughly 12.5 million blocks from spawn.' },
+      { cat: 'Minecraft', text: 'Endermen speak reversed and pitched-down English phrases like “What’s up?” and “Here.”' },
+      { cat: 'Coding', text: 'The first computer bug was an actual moth found stuck inside a Harvard Mark II relay in 1947.' },
+      { cat: 'Coding', text: 'JavaScript was created in just 10 days by Brendan Eich in May 1995.' },
+      { cat: 'Coding', text: 'HTTP status code 418 means “I’m a teapot” — added as an official April Fools’ joke in 1998.' },
+      { cat: 'Coding', text: 'Git was built by Linus Torvalds in 2005 in about two weeks to manage the Linux kernel.' },
+      { cat: 'Coding', text: 'There are over 700 programming languages, though only a few dozen power most of the web.' }
+    ];
+
+    const factCategory = document.getElementById('factCategory');
+    const factText = document.getElementById('factText');
+    let lastFactIndex = -1;
+    let factTimer = null;
+
+    function pickRandomFact(typeOut = false) {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * facts.length);
+      } while (idx === lastFactIndex && facts.length > 1);
+      lastFactIndex = idx;
+
+      const fact = facts[idx];
+      factCategory.textContent = fact.cat + ' fact';
+
+      if (factTimer) clearTimeout(factTimer);
+      factText.classList.remove('typing');
+
+      if (!typeOut) {
+        factText.textContent = fact.text;
+        return;
+      }
+
+      factText.textContent = '';
+      factText.classList.add('typing');
+      let i = 0;
+      const step = () => {
+        if (i <= fact.text.length) {
+          factText.textContent = fact.text.slice(0, i);
+          i++;
+          factTimer = setTimeout(step, 18);
+        } else {
+          factText.classList.remove('typing');
+        }
+      };
+      step();
+    }
+
+    // Typewriter engine for active page
+    let typeRunId = 0;
+
+    function typePage(pageEl) {
+      const runId = ++typeRunId;
+      const els = [...pageEl.querySelectorAll('[data-type]')];
+
+      // Clear all text first so it types in cleanly
+      els.forEach(el => {
+        el.textContent = '';
+        el.classList.remove('typing');
+      });
+
+      let elIndex = 0;
+
+      function nextElement() {
+        if (runId !== typeRunId) return;
+        if (elIndex >= els.length) {
+          if (pageEl.id === 'page-home') {
+            pickRandomFact(true);
+          }
+          return;
+        }
+
+        const el = els[elIndex++];
+        const fullText = el.dataset.originalText;
+        let charIndex = 0;
+        const speed = fullText.length > 90 ? 8 : 16;
+
+        el.classList.add('typing');
+
+        function typeChar() {
+          if (runId !== typeRunId) {
+            el.classList.remove('typing');
+            return;
+          }
+          if (charIndex <= fullText.length) {
+            el.textContent = fullText.slice(0, charIndex);
+            charIndex++;
+            setTimeout(typeChar, speed);
+          } else {
+            el.classList.remove('typing');
+            setTimeout(nextElement, 40);
+          }
+        }
+        typeChar();
+      }
+
+      nextElement();
+    }
+
     function showPage(name) {
-      pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+      const target = document.getElementById('page-' + name);
+      pages.forEach(p => p.classList.toggle('active', p === target));
       sideButtons.forEach(b => b.classList.toggle('active', b.dataset.nav === name));
       sidebar.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.textContent = 'Menu';
       window.scrollTo({ top: 0, behavior: 'instant' });
+
+      typePage(target);
     }
 
     navTriggers.forEach(el => {
@@ -559,11 +718,10 @@
       menuBtn.textContent = open ? 'Close' : 'Menu';
     });
 
-    // Support opening directly to #about, #work, or #contact
+    // Open initial page and start typing
     const initial = location.hash.replace('#', '');
-    if (['home', 'about', 'work', 'contact'].includes(initial)) {
-      showPage(initial);
-    }
+    const startPage = ['home', 'about', 'work', 'contact'].includes(initial) ? initial : 'home';
+    showPage(startPage);
 
     // Background Music & Synced Lyrics
     const audio = document.getElementById('bgAudio');
@@ -571,17 +729,17 @@
     const musicLabel = document.getElementById('musicLabel');
     const lyricLine = document.getElementById('lyricLine');
 
-    // Replace these timestamps (in seconds) and lines with your song's lyrics
     const lyrics = [
       { time: 0,  text: "" },
-      { time: 5,  text: "First line of the song" },
-      { time: 11, text: "Second line fades in here" },
-      { time: 18, text: "Third line in the background" },
-      { time: 25, text: "" }
+      { time: 4,  text: "it's late." },
+      { time: 14, text: "everything is quiet." },
+      { time: 26, text: "still building." },
+      { time: 38, text: "go to sleep." },
+      { time: 50, text: "" }
     ];
 
     let currentText = null;
-    audio.volume = 0.35; // Soft background volume (0.0 to 1.0)
+    audio.volume = 0.35;
 
     musicBtn.addEventListener('click', () => {
       if (audio.paused) {
