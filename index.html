@@ -113,11 +113,13 @@
       gap: 10px;
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
+    .brand-head {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      image-rendering: pixelated;
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
     }
 
     .side-nav {
@@ -241,12 +243,13 @@
 
     h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(34px, 5vw, 54px);
+      font-size: clamp(28px, 4.2vw, 44px);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.12;
+      line-height: 1.18;
       color: #dde2ea;
       margin-bottom: 20px;
+      min-height: 2.4em;
     }
 
     h2 {
@@ -297,33 +300,6 @@
       background: rgba(122, 143, 168, 0.22);
       border-color: rgba(122, 143, 168, 0.45);
       color: #eef1f6;
-    }
-
-    /* Random Fact Box on Home */
-    .fact-box {
-      margin-top: 40px;
-      padding: 16px 20px;
-      border-radius: 12px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
-      max-width: 560px;
-    }
-
-    .fact-label {
-      font-size: 11px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-
-    .fact-text {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.6;
     }
 
     /* Subtle typing cursor */
@@ -459,14 +435,20 @@
   <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
 
   <header class="mobile-bar">
-    <a class="brand" href="#home" data-nav="home"><span class="brand-dot"></span>D35_4</a>
+    <a class="brand" href="#home" data-nav="home">
+      <img class="brand-head" src="https://mc-heads.net/avatar/D35_4/64" alt="D35_4 Minecraft head">
+      D35_4
+    </a>
     <button class="mobile-menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
   </header>
 
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div>
-        <a class="brand" href="#home" data-nav="home"><span class="brand-dot"></span>D35_4</a>
+        <a class="brand" href="#home" data-nav="home">
+          <img class="brand-head" src="https://mc-heads.net/avatar/D35_4/64" alt="D35_4 Minecraft head">
+          D35_4
+        </a>
         <nav class="side-nav" aria-label="Main navigation">
           <button data-nav="home" class="active">Home</button>
           <button data-nav="about">About</button>
@@ -487,21 +469,14 @@
     <main>
       <!-- HOME -->
       <section class="page active" id="page-home">
-        <div class="eyebrow" data-type>Independent developer</div>
-        <h1 data-type>Turning ideas into quiet, thoughtful digital work.</h1>
+        <div class="eyebrow" id="homeFactLabel" data-type>Independent developer</div>
+        <h1 id="homeFactHeading" data-type></h1>
         <p class="lead" data-type>
           I'm D35_4 — building clean websites, custom Minecraft systems, and polished interfaces focused on the details that make a project feel complete.
         </p>
         <div class="actions">
           <button class="btn btn-primary" data-nav="work">View work →</button>
           <button class="btn" data-nav="contact">Get in touch</button>
-        </div>
-
-        <div class="fact-box">
-          <div>
-            <div class="fact-label" id="factCategory">Fact</div>
-            <div class="fact-text" id="factText"></div>
-          </div>
         </div>
       </section>
 
@@ -584,11 +559,6 @@
     const pages = document.querySelectorAll('.page');
     const sideButtons = document.querySelectorAll('.side-nav button');
 
-    // Save original text for every [data-type] element
-    document.querySelectorAll('[data-type]').forEach(el => {
-      el.dataset.originalText = el.textContent.trim().replace(/\s+/g, ' ');
-    });
-
     // Original random Minecraft & Coding facts
     const facts = [
       { cat: 'Minecraft', text: 'Creepers were originally a coding accident when Notch swapped the height and length of a pig model.' },
@@ -603,12 +573,16 @@
       { cat: 'Coding', text: 'There are over 700 programming languages, though only a few dozen power most of the web.' }
     ];
 
-    const factCategory = document.getElementById('factCategory');
-    const factText = document.getElementById('factText');
-    let lastFactIndex = -1;
-    let factTimer = null;
+    // Save original text for every [data-type] element
+    document.querySelectorAll('[data-type]').forEach(el => {
+      el.dataset.originalText = el.textContent.trim().replace(/\s+/g, ' ');
+    });
 
-    function pickRandomFact(typeOut = false) {
+    const homeFactLabel = document.getElementById('homeFactLabel');
+    const homeFactHeading = document.getElementById('homeFactHeading');
+    let lastFactIndex = -1;
+
+    function assignRandomHomeFact() {
       let idx;
       do {
         idx = Math.floor(Math.random() * facts.length);
@@ -616,29 +590,8 @@
       lastFactIndex = idx;
 
       const fact = facts[idx];
-      factCategory.textContent = fact.cat + ' fact';
-
-      if (factTimer) clearTimeout(factTimer);
-      factText.classList.remove('typing');
-
-      if (!typeOut) {
-        factText.textContent = fact.text;
-        return;
-      }
-
-      factText.textContent = '';
-      factText.classList.add('typing');
-      let i = 0;
-      const step = () => {
-        if (i <= fact.text.length) {
-          factText.textContent = fact.text.slice(0, i);
-          i++;
-          factTimer = setTimeout(step, 18);
-        } else {
-          factText.classList.remove('typing');
-        }
-      };
-      step();
+      homeFactLabel.dataset.originalText = fact.cat + ' fact';
+      homeFactHeading.dataset.originalText = fact.text;
     }
 
     // Typewriter engine for active page
@@ -646,6 +599,11 @@
 
     function typePage(pageEl) {
       const runId = ++typeRunId;
+
+      if (pageEl.id === 'page-home') {
+        assignRandomHomeFact();
+      }
+
       const els = [...pageEl.querySelectorAll('[data-type]')];
 
       // Clear all text first so it types in cleanly
@@ -658,17 +616,12 @@
 
       function nextElement() {
         if (runId !== typeRunId) return;
-        if (elIndex >= els.length) {
-          if (pageEl.id === 'page-home') {
-            pickRandomFact(true);
-          }
-          return;
-        }
+        if (elIndex >= els.length) return;
 
         const el = els[elIndex++];
         const fullText = el.dataset.originalText;
         let charIndex = 0;
-        const speed = fullText.length > 90 ? 8 : 16;
+        const speed = fullText.length > 90 ? 10 : 16;
 
         el.classList.add('typing');
 
