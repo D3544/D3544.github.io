@@ -79,11 +79,29 @@
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a, button, .btn, .side-nav button { pointer-events: auto; cursor: pointer; }
 
     .shell {
       display: grid;
       grid-template-columns: var(--sidebar-w) 1fr;
       min-height: 100vh;
+    }
+
+    /* Minimal Left Frosted Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 36px 24px;
+      border-right: 1px solid var(--line);
+      background: rgba(10, 12, 16, 0.55);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: auto;
     }
 
     /* Minimal Left Frosted Sidebar */
@@ -195,6 +213,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
+      pointer-events: auto;
       padding: 14px 20px;
       background: rgba(10, 12, 16, 0.72);
       -webkit-backdrop-filter: blur(20px);
@@ -212,6 +231,8 @@
 
     /* Main Page Stage */
     main {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,47 +382,504 @@
     }
 
     /* Clean Work List */
-    .work-list {
-      margin-top: 28px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
+    /* ===== Fun Interactive Work Tab — Late-Night Dev Notebook / Workbench ===== */
+    .work-page { max-width: 880px; }
+
+    .work-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .work-item {
-      padding: 22px 26px;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px 20px;
-      align-items: center;
-      transition: background 0.15s;
+    .work-stamp {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: #a9b6c7;
+      padding: 5px 10px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      transform: rotate(1.2deg);
+      white-space: nowrap;
     }
 
-    .work-item:last-child { border-bottom: none; }
-    .work-item:hover { background: var(--glass-hover); }
-
-    .work-item h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      color: #dce2ec;
+    .work-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      margin-top: 26px;
+      border-bottom: 1px dashed var(--line-strong);
+      padding-bottom: 2px;
     }
 
-    .work-item p {
-      grid-column: 1 / -1;
+    .filter-pill {
+      position: relative;
+      padding: 8px 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
       color: var(--muted);
-      font-size: 13.5px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover {
+      color: #e2e7ef;
+      transform: translateY(-1px);
+    }
+
+    .filter-pill.active {
+      color: #eef1f6;
+      border-bottom-color: var(--accent);
+    }
+
+    .filter-pill.active::before {
+      content: '› ';
+      color: var(--accent);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .work-card {
+      position: relative;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 22px 18px;
+      border-radius: 6px;
+      border: 1px dashed var(--line-strong);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      overflow: visible;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* Little translucent masking-tape strip at top center */
+    .work-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 56px;
+      height: 15px;
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: rgba(180, 194, 214, 0.13);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .work-card:nth-child(even)::before {
+      transform: translateX(-50%) rotate(1.8deg);
+    }
+
+    .work-card:nth-child(odd):hover {
+      transform: translateY(-4px) rotate(-0.8deg);
+      border-style: solid;
+      border-color: var(--line-strong);
+      background: var(--glass-hover);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+    }
+
+    .work-card:nth-child(even):hover {
+      transform: translateY(-4px) rotate(0.8deg);
+      border-style: solid;
+      border-color: var(--line-strong);
+      background: var(--glass-hover);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .work-index {
+      color: #93a3b8;
+      letter-spacing: 0.08em;
+    }
+
+    .work-status {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      color: #b7c4d6;
+      background: rgba(122, 143, 168, 0.1);
+    }
+
+    .work-status.live {
+      color: #9ec0a3;
+      border-color: rgba(140, 174, 145, 0.38);
+      background: rgba(140, 174, 145, 0.09);
+    }
+
+    .work-card-body .work-cat {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .work-card-body h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #e4e9f1;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .work-card-body p {
+      color: var(--muted);
+      font-size: 13px;
       line-height: 1.65;
     }
 
-    .work-cat {
+    .work-card-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11.5px;
+      color: #9aa7b8;
+      border-left: 2px solid var(--line-strong);
+      padding-left: 10px;
+      margin-top: 2px;
+    }
+
+    .work-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      margin-top: auto;
+      border-top: 1px dashed var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #8f9db0;
+    }
+
+    .work-card-arrow {
+      display: inline-block;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .work-card:hover .work-card-footer { color: #eef1f6; }
+    .work-card:hover .work-card-arrow { transform: translate(3px, -1px); }
+
+    /* Mini interactive desk widget — "what I'm breaking next" */
+    .workbench-strip {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 6px;
+      border: 1px dashed var(--line-strong);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px 20px;
+      align-items: center;
+    }
+
+    .wb-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .wb-counter {
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .wb-idea-text {
+      font-size: 13.5px;
+      color: #cfd7e3;
+      line-height: 1.5;
+      transition: opacity 0.16s ease;
+    }
+
+    .wb-btn {
+      padding: 9px 14px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      border: 1px solid var(--line-strong);
+      background: rgba(122, 143, 168, 0.16);
+      color: #eef1f6;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+      transition: background 0.14s ease, transform 0.1s ease, box-shadow 0.1s ease;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .wb-btn:hover {
+      background: rgba(122, 143, 168, 0.26);
+    }
+
+    .wb-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    /* Project Note / Minecraft Item-Lore Inspect Modal */
+    .project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 8, 12, 0.72);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .project-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .project-modal {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 6px;
+      border: 2px solid rgba(122, 143, 168, 0.42);
+      background: rgba(14, 17, 23, 0.96);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      padding: 22px 24px;
+      box-shadow: 0 0 0 3px rgba(10, 12, 16, 0.95), 0 22px 58px rgba(0, 0, 0, 0.65);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: auto;
+    }
+
+    .project-modal-backdrop.open .project-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #eef2f7;
+    }
+
+    .modal-close {
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      transition: color 0.15s ease, background 0.15s ease;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #eef1f6;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-desc {
+      color: #b4becc;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .modal-section-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .modal-features li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .modal-features li::before {
+      content: '-';
+      position: absolute;
+      left: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent);
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .modal-tags .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      border-radius: 3px;
+      padding: 3px 8px;
+    }
+
+    @media (max-width: 720px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .workbench-strip {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+      }
+      .wb-btn { justify-self: start; }
+    }
+
+    /* Playful homepage */
+    .home-page { max-width: 900px; }
+    .home-topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:34px; }
+    .home-topline .eyebrow { margin:0; display:flex; align-items:center; gap:9px; letter-spacing:.13em; font-size:10px; }
+    .home-location,.home-section-heading,.fact-card-top,.mini-project-top { font-size:10px; letter-spacing:.13em; color:var(--muted); }
+    .live-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#8cae91; box-shadow:0 0 12px rgba(140,174,145,.65); flex-shrink:0; }
+    .hero-layout { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:24px; min-height:310px; }
+    .hero-copy { position:relative; z-index:2; }
+    .hero-kicker { color:var(--muted); font-size:11px; letter-spacing:.2em; margin-bottom:4px; }
+    .hero-title { font-size:clamp(64px,10vw,112px); line-height:.98; letter-spacing:-.085em; margin:0 0 16px; color:#e6eaf0; animation:heroEnter .75s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-period { color:var(--accent); }
+    .hero-subtitle { font-family:'Plus Jakarta Sans',sans-serif; color:#dce2ec; font-size:clamp(20px,3vw,28px); line-height:1.28; letter-spacing:-.04em; font-weight:600; }
+    .hero-description { margin-top:16px; max-width:470px; font-size:14px; }
+    .hero-actions { margin-top:24px; }
+    .hero-avatar-wrap { position:relative; display:flex; align-items:center; justify-content:center; min-height:290px; isolation:isolate; }
+    .hero-avatar { width:min(190px,65%); aspect-ratio:1; object-fit:contain; image-rendering:pixelated; position:relative; z-index:2; filter:drop-shadow(0 18px 34px rgba(0,0,0,.5)); animation:avatarFloat 4s ease-in-out infinite; }
+    .avatar-glow { position:absolute; width:180px; height:180px; border-radius:50%; background:rgba(122,143,168,.18); filter:blur(48px); z-index:-1; }
+    .avatar-orbit { position:absolute; width:245px; height:245px; border:1px solid rgba(155,170,190,.13); border-radius:50%; transform:rotate(-22deg) scaleY(.45); }
+    .orbit-two { width:285px; height:285px; transform:rotate(55deg) scaleY(.42); border-style:dashed; }
+    .avatar-label { position:absolute; bottom:27px; right:10%; font-size:9px; letter-spacing:.18em; color:var(--muted); }
+    .avatar-spark { position:absolute; color:#aab8ca; animation:sparkPulse 2.8s ease-in-out infinite; }
+    .spark-one { top:45px; right:20%; font-size:22px; }
+    .spark-two { bottom:75px; left:13%; font-size:17px; animation-delay:1s; }
+    .home-status-row { display:flex; align-items:center; gap:14px; margin:10px 0 42px; padding-top:18px; border-top:1px solid var(--line); }
+    .status-pill { display:inline-flex; align-items:center; gap:8px; color:#b9c4d2; font-size:11px; border:1px solid var(--line-strong); background:rgba(255,255,255,.025); padding:7px 11px; }
+    .status-note { color:var(--muted); font-size:11px; }
+    .home-section-heading { display:flex; align-items:center; gap:13px; margin-bottom:14px; }
+    .home-section-heading span:last-child { white-space:nowrap; font-size:9px; }
+    .section-line { height:1px; flex:1; background:var(--line); }
+    .home-feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .home-feature { position:relative; min-height:170px; padding:18px; border:1px solid var(--line); background:linear-gradient(145deg,rgba(25,30,40,.72),rgba(14,17,23,.55)); transition:transform .2s,border-color .2s,background .2s; overflow:hidden; }
+    .home-feature:hover { transform:translateY(-4px); border-color:var(--line-strong); background:var(--glass-hover); }
+    .feature-icon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border:1px solid var(--line-strong); color:#b6c2d2; font-size:17px; margin-bottom:19px; }
+    .feature-number { position:absolute; top:20px; right:17px; color:#586273; font-size:10px; }
+    .home-feature h3,.mini-project-card h3 { font-family:'Plus Jakarta Sans',sans-serif; color:#dce2ec; font-size:14px; margin-bottom:6px; }
+    .home-feature p,.mini-project-card p { color:var(--muted); font-size:11.5px; line-height:1.6; }
+    .feature-arrow { position:absolute; bottom:15px; right:17px; color:#7d8da2; opacity:0; transform:translate(-4px,4px); transition:.2s; }
+    .home-feature:hover .feature-arrow { opacity:1; transform:translate(0,0); }
+    .home-bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+    .fact-card,.mini-project-card { border:1px solid var(--line); background:rgba(18,22,29,.58); padding:19px; min-height:145px; }
+    .fact-card-top,.mini-project-top { display:flex; justify-content:space-between; align-items:center; }
+    .fact-star { color:var(--accent); font-size:17px; }
+    .fact-card p { color:#c1cad6; font-size:12px; line-height:1.7; margin:14px 0 10px; transition:opacity .16s ease; }
+    .fact-refresh,.text-link { color:#9eacc0; font-size:11px; transition:color .15s; }
+    .fact-refresh:hover,.text-link:hover { color:#eef1f6; }
+    .fact-refresh span { font-size:15px; margin-left:4px; }
+    .project-live { color:#91ad96; font-size:9px; letter-spacing:.1em; }
+    .mini-project-card h3 { font-size:18px; margin:13px 0 4px; }
+    .text-link { margin-top:11px; }
+    @keyframes heroEnter { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes avatarFloat { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-10px) rotate(2deg); } }
+    @keyframes sparkPulse { 0%,100% { opacity:.35; transform:scale(.85) rotate(0); } 50% { opacity:1; transform:scale(1.15) rotate(18deg); } }
+    @media (max-width:820px) {
+      .home-topline { margin-bottom:25px; }
+      .hero-layout { grid-template-columns:1fr; gap:0; }
+      .hero-avatar-wrap { min-height:220px; grid-row:1; }
+      .hero-avatar { width:145px; }
+      .avatar-orbit { width:205px; height:205px; }
+      .orbit-two { width:235px; height:235px; }
+      .avatar-label { bottom:15px; }
+      .home-status-row { margin-bottom:32px; }
+    }
+    @media (max-width:520px) {
+      .home-feature-grid { grid-template-columns:1fr; }
+      .home-feature { min-height:130px; }
+      .feature-icon { margin-bottom:10px; }
+      .home-bottom-grid { grid-template-columns:1fr; }
+      .home-location { display:none; }
+      .hero-title { font-size:76px; }
     }
 
     @media (max-width: 820px) {
@@ -424,7 +902,399 @@
       }
       .work-item { grid-template-columns: 1fr; }
     }
+
+    /* ===== About page & 3D Minecraft character ===== */
+    .about-page { max-width: 960px; }
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 12px 20px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .about-hero-copy .eyebrow { margin-bottom: 10px; }
+    .about-intro {
+      margin-top: 14px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 390px;
+    }
+
+    /* Free-floating character — no box */
+    .ragdoll-stage {
+      position: relative;
+      min-height: 380px;
+      height: 420px;
+      background: transparent;
+      border: none;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .ragdoll-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: default;
+      pointer-events: none;
+    }
+    .ragdoll-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: default;
+    }
+
+    /* Particle FX layer over the 3D character */
+    .mc-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 4;
+    }
+
+    .mc-pearl {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a8ffe8 0%, #2eb8a6 45%, #174c4f 100%);
+      box-shadow: 0 0 18px rgba(138, 79, 255, 0.9), 0 0 8px rgba(86, 232, 212, 0.9);
+      transform: translate(-50%, -50%);
+      animation: mcPearlArc 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes mcPearlArc {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+      45% { transform: translate(65px, -110px) scale(1.1); opacity: 1; }
+      100% { transform: translate(120px, -10px) scale(0.35); opacity: 0; }
+    }
+
+    .mc-tp-flash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 180px;
+      height: 220px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: radial-gradient(circle, rgba(196, 130, 255, 0.55) 0%, rgba(122, 60, 220, 0.18) 45%, transparent 72%);
+      animation: mcFlash 0.48s ease-out forwards;
+    }
+
+    @keyframes mcFlash {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      30% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.35); }
+    }
+
+    .mc-particle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: mcParticleDrift var(--dur, 1s) ease-out forwards;
+    }
+
+    .mc-particle.pixel {
+      width: var(--sz, 7px);
+      height: var(--sz, 7px);
+      border-radius: 1px;
+      background: var(--clr, #fff);
+      box-shadow: 0 0 8px var(--glow, rgba(255, 255, 255, 0.45));
+    }
+
+    .mc-particle.ring {
+      width: var(--sz, 11px);
+      height: var(--sz, 11px);
+      border-radius: 50%;
+      border: 2px solid var(--clr, #39d6c0);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 10px var(--glow, rgba(57, 214, 192, 0.55));
+    }
+
+    .mc-particle.star {
+      font-size: var(--sz, 16px);
+      line-height: 1;
+      color: var(--clr, #fff);
+      text-shadow: 0 0 10px var(--glow, rgba(255, 255, 255, 0.6));
+    }
+
+    @keyframes mcParticleDrift {
+      0% {
+        opacity: 0;
+        transform: translate(var(--x0, 0px), var(--y0, 0px)) scale(0.6) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x1, 0px), var(--y1, -70px)) scale(var(--s1, 1)) rotate(var(--rot, 120deg));
+      }
+    }
+
+    /* Speech bubble */
+    .speech-bubble {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      max-width: 220px;
+      padding: 10px 14px;
+      background: rgba(22, 26, 34, 0.92);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px 14px 14px 4px;
+      color: #d8dee8;
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 5;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 28px;
+      width: 12px;
+      height: 12px;
+      background: rgba(22, 26, 34, 0.92);
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      transform: rotate(45deg);
+    }
+    .speech-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .about-hero { grid-template-columns: 1fr; gap: 8px; }
+      .ragdoll-stage { min-height: 320px; height: 340px; order: -1; }
+      .speech-bubble { max-width: 180px; font-size: 12px; }
+    }
+
+    /* ===== Fun Contact Tab ===== */
+    .contact-page { max-width: 860px; }
+
+    .contact-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-clock-stamp {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: #a9b6c7;
+      padding: 5px 10px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      transform: rotate(-1.2deg);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .contact-card {
+      position: relative;
+      padding: 22px;
+      border-radius: 6px;
+      border: 1px dashed var(--line-strong);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 54px;
+      height: 14px;
+      transform: translateX(-50%) rotate(1.4deg);
+      background: rgba(180, 194, 214, 0.13);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .contact-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .contact-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #e4e9f1;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .contact-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0;
+    }
+
+    .topic-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px dashed var(--line-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: #a9b6c7;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .topic-chip:hover {
+      color: #eef1f6;
+      transform: translateY(-1px);
+    }
+
+    .topic-chip.active {
+      border-style: solid;
+      border-color: rgba(122, 143, 168, 0.55);
+      background: rgba(122, 143, 168, 0.18);
+      color: #eef1f6;
+    }
+
+    .contact-preview {
+      margin: 12px 0 16px;
+      padding: 12px 14px;
+      border-radius: 5px;
+      border-left: 2px solid var(--accent);
+      background: rgba(10, 12, 16, 0.45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      min-height: 54px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #9ec0a3;
+      min-height: 18px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.show { opacity: 1; }
+
+    .ping-log {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: rgba(10, 12, 16, 0.42);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #b7c4d6;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Animated dots for Contact "Coming soon..." */
+    .contact-coming-soon {
+      margin-top: 26px;
+      text-align: center;
+      padding: 46px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-coming-soon h3 {
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .coming-dots {
+      display: inline-flex;
+      width: 24px;
+      justify-content: flex-start;
+      color: var(--accent);
+    }
+
+    .coming-dots span {
+      opacity: 0;
+      animation: dotBlink 1.4s infinite;
+    }
+
+    .coming-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .coming-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotBlink {
+      0%, 20% { opacity: 0; }
+      40%, 80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .contact-coming-soon .contact-actions {
+      margin-top: 10px;
+      justify-content: center;
+    }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/bundles/skinview3d.bundle.js"></script>
 </head>
 <body>
   <div class="fog-bg" aria-hidden="true"></div>
@@ -461,34 +1331,83 @@
           <span class="music-dot"></span>
           <span id="musicLabel">Play music</span>
         </button>
-        <span>Canada</span>
         <a href="https://github.com/D3544" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </aside>
 
     <main>
       <!-- HOME -->
-      <section class="page active" id="page-home">
-        <div class="eyebrow" id="homeFactLabel" data-type>Independent developer</div>
-        <h1 id="homeFactHeading" data-type></h1>
-        <p class="lead" data-type>
-          I'm D35_4 — building clean websites, custom Minecraft systems, and polished interfaces focused on the details that make a project feel complete.
-        </p>
-        <div class="actions">
-          <button class="btn btn-primary" data-nav="work">View work →</button>
-          <button class="btn" data-nav="contact">Get in touch</button>
+      <section class="page active home-page" id="page-home">
+        <div class="home-topline">
+          <div class="eyebrow"><span class="live-dot"></span> INDEPENDENT DEVELOPER & CREATOR</div>
+          <span class="home-location">CA / ONLINE</span>
+        </div>
+
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="hero-kicker">HEY, I'M</p>
+            <h1 class="hero-title">D35_4<span class="hero-period">.</span></h1>
+            <p class="hero-subtitle">I build things for the internet<br>and block games.</p>
+            <p class="lead hero-description">Eaglercraft, browser-ported games, my work, and all my socials—everything's right here.</p>
+            <div class="actions hero-actions">
+              <button class="btn btn-primary" data-nav="work">Explore my work <span>↗</span></button>
+              <button class="btn" data-nav="contact">Say hello</button>
+            </div>
+          </div>
+          <div class="hero-avatar-wrap">
+            <div class="avatar-orbit orbit-one"></div>
+            <div class="avatar-orbit orbit-two"></div>
+            <div class="avatar-glow"></div>
+            <img class="hero-avatar" src="https://mc-heads.net/avatar/D35_4/256" alt="D35_4 Minecraft character">
+            <span class="avatar-label">PLAYER 001</span>
+            <span class="avatar-spark spark-one">✦</span>
+            <span class="avatar-spark spark-two">✧</span>
+          </div>
+        </div>
+
+        <div class="home-section-heading"><span>01 / WHAT I DO</span><span class="section-line"></span><span>SELECTED INTERESTS</span></div>
+        <div class="home-feature-grid">
+          <article class="home-feature"><span class="feature-icon">⌘</span><span class="feature-number">01</span><h3>Web development</h3><p>Clean websites, interactive experiences, and front-end experiments.</p><span class="feature-arrow">↗</span></article>
+          <article class="home-feature"><span class="feature-icon">▦</span><span class="feature-number">02</span><h3>Minecraft systems</h3><p>Custom Skripts, server features, menus, and gameplay ideas.</p><span class="feature-arrow">↗</span></article>
+          <article class="home-feature"><span class="feature-icon">▶</span><span class="feature-number">03</span><h3>Content creation</h3><p>Minecraft videos, livestreams, and sharing what I'm working on.</p><span class="feature-arrow">↗</span></article>
+        </div>
+
+        <div class="home-bottom-grid">
+          <div class="fact-card">
+            <div class="fact-card-top"><span>RANDOM KNOWLEDGE</span><span class="fact-star">✳</span></div>
+            <p id="homeFactText">Loading a random fact...</p>
+            <button id="newFactBtn" class="fact-refresh" type="button">Another fact <span>↻</span></button>
+          </div>
+          <div class="mini-project-card">
+            <div class="mini-project-top"><span>ON THE DESK</span><span class="project-live">IN PROGRESS</span></div>
+            <h3>Pie SMP</h3>
+            <p>A Minecraft survival project packed with custom features and community ideas.</p>
+            <button class="text-link" data-nav="work">See projects <span>→</span></button>
+          </div>
         </div>
       </section>
 
       <!-- ABOUT -->
-      <section class="page" id="page-about">
-        <div class="eyebrow" data-type>About</div>
-        <h2 data-type>A little about what I do.</h2>
-        <p class="lead" data-type>A mix of technical structure and minimal visual design, from first concept to finished experience.</p>
+      <section class="page about-page" id="page-about">
+        <div class="about-hero">
+          <div class="about-hero-copy">
+            <div class="eyebrow" data-type>About</div>
+            <h2 data-type>About me.</h2>
+            <p class="lead about-intro" data-type>
+              I'm an independent developer building clean websites, custom Minecraft Plugins, and soon mods and modpacks.
+            </p>
+          </div>
+
+          <div class="ragdoll-stage" id="ragdollStage">
+            <div class="mc-fx-layer" id="mcFxLayer" aria-hidden="true"></div>
+            <div class="speech-bubble" id="speechBubble" aria-live="polite"></div>
+            <canvas id="skinCanvas"></canvas>
+          </div>
+        </div>
 
         <div class="panel">
           <h3 data-type>Development with purpose</h3>
-          <p data-type>I build websites and Minecraft projects focused on clean structure, useful features, and a calm, finished result. I enjoy turning rough ideas into things people actually use.</p>
+          <p data-type>I build websites and Minecraft projects focused on clean structure, useful features, and a calm, finished result. I enjoy turning rough ideas into things people actually use — then giving them a little personality (like this page).</p>
         </div>
 
         <div class="panel">
@@ -505,51 +1424,146 @@
       </section>
 
       <!-- WORK -->
-      <section class="page" id="page-work">
-        <div class="eyebrow" data-type>Selected Work</div>
-        <h2 data-type>Projects & creations.</h2>
-        <p class="lead" data-type>A quiet index of what I've been building lately.</p>
+      <section class="page work-page" id="page-work">
+        <div class="work-head-row">
+          <div>
+            <div class="eyebrow" data-type>Work / Workbench</div>
+            <h2 data-type>Stuff I actually built.</h2>
+          </div>
+          <span class="work-stamp" id="wbProjectCount">4 notes</span>
+        </div>
+        <p class="lead" data-type>Half-finished ideas, server experiments, and late-night builds instead of sleeping.</p>
 
-        <div class="work-list">
-          <article class="work-item">
-            <h3 data-type>Pie SMP</h3>
-            <span class="work-cat" data-type>Minecraft / Community</span>
-            <p data-type>A survival multiplayer project featuring custom gameplay systems, items, economy mechanics, and community-focused updates.</p>
-          </article>
-          <article class="work-item">
-            <h3 data-type>Web Experiences</h3>
-            <span class="work-cat" data-type>Web / Interface</span>
-            <p data-type>Responsive websites and interfaces built around clear layouts, restrained visuals, and considered details.</p>
-          </article>
-          <article class="work-item">
-            <h3 data-type>Custom MC Systems</h3>
-            <span class="work-cat" data-type>Minecraft / Tools</span>
-            <p data-type>Gameplay features, menus, custom item mechanics, and server tools designed for Minecraft communities.</p>
-          </article>
-          <article class="work-item">
-            <h3 data-type>Digital Design</h3>
-            <span class="work-cat" data-type>Creative / Branding</span>
-            <p data-type>Visual concepts and clean user interfaces for personal projects, communities, and online experiences.</p>
-          </article>
+        <div class="work-filters" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-pill active" type="button" data-filter="all">everything</button>
+          <button class="filter-pill" type="button" data-filter="minecraft">minecraft</button>
+          <button class="filter-pill" type="button" data-filter="web">web</button>
+          <button class="filter-pill" type="button" data-filter="random">random</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <button class="work-card" type="button" data-category="minecraft" data-project="pie-smp">
+            <div class="work-card-top">
+              <span class="work-index">01</span>
+              <span class="work-status live">FINISHED / LIVE</span>
+            </div>
+            <div class="work-card-body">
+              <span class="work-cat">minecraft / survival</span>
+              <h3>Pie SMP</h3>
+              <p>A shop survival server me and my friend Swashbuckle007 made a year ago and are working on adding new plugins and new features weekly.</p>
+            </div>
+            <div class="work-card-note">note: weekly plugins &amp; updates</div>
+            <div class="work-card-footer">
+              <span>inspect file</span>
+              <span class="work-card-arrow">→</span>
+            </div>
+          </button>
+
+          <button class="work-card" type="button" data-category="minecraft" data-project="mods-modpacks">
+            <div class="work-card-top">
+              <span class="work-index">02</span>
+              <span class="work-status">SOON</span>
+            </div>
+            <div class="work-card-body">
+              <span class="work-cat">minecraft / mods</span>
+              <h3>Mods &amp; Modpacks</h3>
+              <p>Custom Minecraft mods and curated modpacks I'm planning and building—new items, mechanics, and tweaked survival packs.</p>
+            </div>
+            <div class="work-card-note">note: learning the modding ropes</div>
+            <div class="work-card-footer">
+              <span>inspect file</span>
+              <span class="work-card-arrow">→</span>
+            </div>
+          </button>
+
+          <button class="work-card" type="button" data-category="minecraft" data-project="custom-mc-systems">
+            <div class="work-card-top">
+              <span class="work-index">03</span>
+              <span class="work-status">WIP</span>
+            </div>
+            <div class="work-card-body">
+              <span class="work-cat">minecraft / skript</span>
+              <h3>Skript &amp; Server Tools</h3>
+              <p>Custom chest GUIs, little utility commands, and random gameplay tweaks held together by Skript and iced coffee.</p>
+            </div>
+            <div class="work-card-note">note: broke the menu once, fixed it twice</div>
+            <div class="work-card-footer">
+              <span>inspect file</span>
+              <span class="work-card-arrow">→</span>
+            </div>
+          </button>
+
+          <button class="work-card" type="button" data-category="random" data-project="digital-design">
+            <div class="work-card-top">
+              <span class="work-index">04</span>
+              <span class="work-status">MISC</span>
+            </div>
+            <div class="work-card-body">
+              <span class="work-cat">random / concepts</span>
+              <h3>Side Experiments</h3>
+              <p>Server logos, mockups, color palettes, and small visual tests that didn't fit anywhere else but were fun to make.</p>
+            </div>
+            <div class="work-card-note">note: folder named "final_v3_real.png"</div>
+            <div class="work-card-footer">
+              <span>inspect file</span>
+              <span class="work-card-arrow">→</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="workbench-strip" aria-label="Idea machine">
+          <div>
+            <div class="wb-meta-line">
+              <span>what i'm breaking next</span>
+              <span class="wb-counter" id="wbPullCounter">pulled 0x</span>
+            </div>
+            <p class="wb-idea-text" id="wbIdeaText">Hit the button for whatever random thing I'll probably build at 2am.</p>
+          </div>
+          <button class="wb-btn" id="wbNextIdeaBtn" type="button">pull idea ↻</button>
         </div>
       </section>
 
       <!-- CONTACT -->
-      <section class="page" id="page-contact">
-        <div class="eyebrow" data-type>Contact</div>
-        <h2 data-type>Have an idea? Let's build.</h2>
-        <p class="lead" data-type>Open to projects, collaborations, or just connecting.</p>
+      <section class="page contact-page" id="page-contact">
+        <div class="contact-head-row">
+          <div>
+            <div class="eyebrow" data-type>Contact</div>
+            <h2 data-type>Say hi.</h2>
+          </div>
+          <span class="contact-clock-stamp"><span class="live-dot"></span><span id="caClock">CA · --:--</span></span>
+        </div>
+        <p class="lead" data-type>Nothing hooked up here just yet — check back soon.</p>
 
-        <div class="panel">
-          <h3 data-type>Reach out</h3>
-          <p data-type>The fastest way to get in touch is via GitHub or email.</p>
-          <div class="actions">
+        <div class="contact-card contact-coming-soon">
+          <div class="contact-label">status / wip</div>
+          <h3>Coming soon<span class="coming-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h3>
+          <p>Setting up my socials and email soon. In the meantime, you can still find me on GitHub.</p>
+          <div class="contact-actions">
             <a class="btn btn-primary" href="https://github.com/D3544" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a class="btn" href="mailto:hello@example.com">Email me ↗</a>
           </div>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="project-modal-backdrop" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="project-modal" role="document">
+      <div class="modal-head">
+        <div>
+          <div class="modal-meta">
+            <span class="work-cat" id="modalCat"></span>
+            <span class="work-status" id="modalStatus"></span>
+          </div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close project details">[esc]</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-section-label">honest notes / what's built</div>
+      <ul class="modal-features" id="modalFeatures"></ul>
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
   </div>
 
   <script>
@@ -578,31 +1592,36 @@
       el.dataset.originalText = el.textContent.trim().replace(/\s+/g, ' ');
     });
 
-    const homeFactLabel = document.getElementById('homeFactLabel');
-    const homeFactHeading = document.getElementById('homeFactHeading');
+    const homeFactText = document.getElementById('homeFactText');
+    const newFactBtn = document.getElementById('newFactBtn');
     let lastFactIndex = -1;
 
-    function assignRandomHomeFact() {
+    function showRandomFact() {
+      if (!homeFactText) return;
       let idx;
       do {
         idx = Math.floor(Math.random() * facts.length);
       } while (idx === lastFactIndex && facts.length > 1);
       lastFactIndex = idx;
-
       const fact = facts[idx];
-      homeFactLabel.dataset.originalText = fact.cat + ' fact';
-      homeFactHeading.dataset.originalText = fact.text;
+      homeFactText.style.opacity = '0';
+      setTimeout(() => {
+        homeFactText.textContent = fact.text;
+        homeFactText.style.opacity = '1';
+      }, 160);
     }
+
+    if (newFactBtn) {
+      newFactBtn.addEventListener('click', showRandomFact);
+    }
+    showRandomFact();
 
     // Typewriter engine for active page
     let typeRunId = 0;
 
     function typePage(pageEl) {
+      if (!pageEl) return;
       const runId = ++typeRunId;
-
-      if (pageEl.id === 'page-home') {
-        assignRandomHomeFact();
-      }
 
       const els = [...pageEl.querySelectorAll('[data-type]')];
 
@@ -619,7 +1638,7 @@
         if (elIndex >= els.length) return;
 
         const el = els[elIndex++];
-        const fullText = el.dataset.originalText;
+        const fullText = el.dataset.originalText || '';
         let charIndex = 0;
         const speed = fullText.length > 90 ? 10 : 16;
 
@@ -645,16 +1664,621 @@
       nextElement();
     }
 
+    // ===== 3D Minecraft Character — Unified Smooth Animation Controller =====
+    let skinViewer = null;
+    let physRaf = null;
+    let actionInterval = null;
+    let actionTimers = [];
+    let lastFrameTime = 0;
+    let idleTime = 0;
+    let lastActionIndex = -1;
+    let activeAction = null; // { name, start, duration, events }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function damp(current, target, lambda, dt) {
+      return lerp(current, target, 1 - Math.exp(-lambda * dt));
+    }
+
+    function easeInOutSine(t) {
+      return -(Math.cos(Math.PI * t) - 1) / 2;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function scheduleActionTimer(fn, delay) {
+      const id = setTimeout(() => {
+        actionTimers = actionTimers.filter(t => t !== id);
+        fn();
+      }, delay);
+      actionTimers.push(id);
+      return id;
+    }
+
+    function clearActionTimers() {
+      actionTimers.forEach(id => clearTimeout(id));
+      actionTimers = [];
+    }
+
+    function clearFxLayer() {
+      const layer = document.getElementById('mcFxLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function sayLine(text, holdMs = 3000) {
+      const bubble = document.getElementById('speechBubble');
+      if (!bubble) return;
+      bubble.textContent = text;
+      bubble.classList.add('show');
+      clearTimeout(bubble._hide);
+      bubble._hide = setTimeout(() => {
+        bubble.classList.remove('show');
+      }, holdMs);
+    }
+
+    function spawnParticles(count, configFn) {
+      const layer = document.getElementById('mcFxLayer');
+      if (!layer) return;
+      for (let i = 0; i < count; i++) {
+        const cfg = configFn(i);
+        const el = document.createElement('span');
+        el.className = 'mc-particle ' + (cfg.kind || 'pixel');
+        if (cfg.text) el.textContent = cfg.text;
+        el.style.setProperty('--x0', (cfg.x0 ?? 0) + 'px');
+        el.style.setProperty('--y0', (cfg.y0 ?? 0) + 'px');
+        el.style.setProperty('--x1', (cfg.x1 ?? 0) + 'px');
+        el.style.setProperty('--y1', (cfg.y1 ?? -70) + 'px');
+        el.style.setProperty('--sz', (cfg.size ?? 7) + 'px');
+        el.style.setProperty('--clr', cfg.color || '#ffffff');
+        el.style.setProperty('--glow', cfg.glow || 'rgba(255,255,255,0.45)');
+        el.style.setProperty('--dur', (cfg.dur ?? 1000) + 'ms');
+        el.style.setProperty('--rot', (cfg.rot ?? 120) + 'deg');
+        el.style.setProperty('--s1', cfg.s1 ?? 0.7);
+        layer.appendChild(el);
+        scheduleActionTimer(() => el.remove(), (cfg.dur ?? 1000) + 120);
+      }
+    }
+
+    function createNeutralPose(t) {
+      return {
+        px: 0,
+        py: Math.sin(t * 1.45) * 0.28,
+        pz: 0,
+        rx: 0,
+        ry: -0.32 + Math.sin(t * 0.65) * 0.08,
+        rz: 0,
+        scale: 1,
+        headX: Math.sin(t * 0.9) * 0.035,
+        headY: Math.sin(t * 0.55) * 0.07,
+        headZ: Math.sin(t * 0.4) * 0.025,
+        bodyX: 0,
+        bodyY: 0,
+        bodyZ: 0,
+        rArmX: Math.sin(t * 1.45) * 0.05,
+        rArmY: 0,
+        rArmZ: -0.06 - Math.sin(t * 1.45) * 0.03,
+        lArmX: -Math.sin(t * 1.45) * 0.05,
+        lArmY: 0,
+        lArmZ: 0.06 + Math.sin(t * 1.45) * 0.03,
+        rLegX: 0,
+        rLegY: 0,
+        rLegZ: -0.02,
+        lLegX: 0,
+        lLegY: 0,
+        lLegZ: 0.02
+      };
+    }
+
+    function applyPoseSmooth(player, skin, target, dt) {
+      const rate = 11;
+      player.position.x = damp(player.position.x, target.px, rate, dt);
+      player.position.y = damp(player.position.y, target.py, rate, dt);
+      player.position.z = damp(player.position.z, target.pz, rate, dt);
+      player.rotation.x = damp(player.rotation.x, target.rx, rate, dt);
+      player.rotation.y = damp(player.rotation.y, target.ry, rate, dt);
+      player.rotation.z = damp(player.rotation.z, target.rz, rate, dt);
+
+      const s = damp(player.scale.x, target.scale, 14, dt);
+      player.scale.set(s, s, s);
+
+      if (skin) {
+        if (skin.head) {
+          skin.head.rotation.x = damp(skin.head.rotation.x, target.headX, rate, dt);
+          skin.head.rotation.y = damp(skin.head.rotation.y, target.headY, rate, dt);
+          skin.head.rotation.z = damp(skin.head.rotation.z, target.headZ, rate, dt);
+        }
+        if (skin.body) {
+          skin.body.rotation.x = damp(skin.body.rotation.x, target.bodyX, rate, dt);
+          skin.body.rotation.y = damp(skin.body.rotation.y, target.bodyY, rate, dt);
+          skin.body.rotation.z = damp(skin.body.rotation.z, target.bodyZ, rate, dt);
+        }
+        if (skin.rightArm) {
+          skin.rightArm.rotation.x = damp(skin.rightArm.rotation.x, target.rArmX, rate, dt);
+          skin.rightArm.rotation.y = damp(skin.rightArm.rotation.y, target.rArmY, rate, dt);
+          skin.rightArm.rotation.z = damp(skin.rightArm.rotation.z, target.rArmZ, rate, dt);
+        }
+        if (skin.leftArm) {
+          skin.leftArm.rotation.x = damp(skin.leftArm.rotation.x, target.lArmX, rate, dt);
+          skin.leftArm.rotation.y = damp(skin.leftArm.rotation.y, target.lArmY, rate, dt);
+          skin.leftArm.rotation.z = damp(skin.leftArm.rotation.z, target.lArmZ, rate, dt);
+        }
+        if (skin.rightLeg) {
+          skin.rightLeg.rotation.x = damp(skin.rightLeg.rotation.x, target.rLegX, rate, dt);
+          skin.rightLeg.rotation.y = damp(skin.rightLeg.rotation.y, target.rLegY, rate, dt);
+          skin.rightLeg.rotation.z = damp(skin.rightLeg.rotation.z, target.rLegZ, rate, dt);
+        }
+        if (skin.leftLeg) {
+          skin.leftLeg.rotation.x = damp(skin.leftLeg.rotation.x, target.lLegX, rate, dt);
+          skin.leftLeg.rotation.y = damp(skin.leftLeg.rotation.y, target.lLegY, rate, dt);
+          skin.leftLeg.rotation.z = damp(skin.leftLeg.rotation.z, target.lLegZ, rate, dt);
+        }
+      }
+    }
+
+    // Eight polished Minecraft-themed random actions
+    const mcActions = [
+      {
+        name: 'ender-pearl',
+        duration: 2100,
+        start() {
+          const layer = document.getElementById('mcFxLayer');
+          sayLine('ender pearl out. *vwomp*', 2600);
+          scheduleActionTimer(() => {
+            if (!skinViewer || !layer) return;
+            const pearl = document.createElement('div');
+            pearl.className = 'mc-pearl';
+            layer.appendChild(pearl);
+            scheduleActionTimer(() => pearl.remove(), 950);
+
+            spawnParticles(10, (i) => ({
+              kind: 'pixel',
+              size: 5 + (i % 3) * 2,
+              color: i % 2 === 0 ? '#b77aff' : '#58f0db',
+              glow: 'rgba(155, 89, 255, 0.75)',
+              x0: -6 + i * 8,
+              y0: -14 - Math.sin((i / 9) * Math.PI) * 85,
+              x1: -12 + i * 10 + (Math.random() - 0.5) * 26,
+              y1: -6 - Math.sin((i / 9) * Math.PI) * 65 + (Math.random() - 0.5) * 28,
+              dur: 700 + Math.random() * 400,
+              rot: (Math.random() - 0.5) * 200
+            }));
+          }, 420);
+
+          scheduleActionTimer(() => {
+            if (!skinViewer || !layer) return;
+            const flash = document.createElement('div');
+            flash.className = 'mc-tp-flash';
+            layer.appendChild(flash);
+            scheduleActionTimer(() => flash.remove(), 520);
+
+            spawnParticles(14, () => {
+              const angle = Math.random() * Math.PI * 2;
+              const dist = 42 + Math.random() * 68;
+              return {
+                kind: 'pixel',
+                size: 5 + Math.random() * 4,
+                color: Math.random() > 0.3 ? '#a665ff' : '#e4b8ff',
+                glow: 'rgba(166, 101, 255, 0.85)',
+                x0: (Math.random() - 0.5) * 16,
+                y0: (Math.random() - 0.5) * 24,
+                x1: Math.cos(angle) * dist,
+                y1: Math.sin(angle) * dist,
+                dur: 650 + Math.random() * 400,
+                rot: (Math.random() - 0.5) * 260
+              };
+            });
+          }, 1150);
+        },
+        pose(p, pose) {
+          if (p < 0.22) {
+            // Smooth right-arm wind-up
+            const k = easeOutCubic(p / 0.22);
+            pose.rArmX = lerp(pose.rArmX, -2.1, k);
+            pose.rArmZ = lerp(pose.rArmZ, -0.25, k);
+            pose.ry = lerp(pose.ry, -0.58, k);
+            pose.bodyY = lerp(pose.bodyY, -0.18, k);
+            pose.headY = lerp(pose.headY, 0.14, k);
+          } else if (p < 0.42) {
+            // Crisp forward throw arc
+            const k = easeOutCubic((p - 0.22) / 0.2);
+            pose.rArmX = lerp(-2.1, -0.75, k);
+            pose.rArmZ = lerp(-0.25, -0.06, k);
+            pose.ry = lerp(-0.58, -0.1, k);
+            pose.bodyY = lerp(-0.18, 0.16, k);
+            pose.headY = lerp(0.14, -0.08, k);
+          } else if (p < 0.58) {
+            // Quick teleport shrink pop
+            const k = easeInOutSine((p - 0.42) / 0.16);
+            pose.scale = lerp(1, 0.08, k);
+            pose.px = lerp(0, 1.2, k);
+          } else if (p < 0.78) {
+            // Pop back in at slight offset
+            const k = easeOutCubic((p - 0.58) / 0.2);
+            pose.scale = lerp(0.08, 1, k);
+            pose.px = lerp(1.2, 0.6, k);
+            pose.py += Math.sin(k * Math.PI) * 0.4;
+          } else {
+            // Settle smoothly back to center
+            const k = easeInOutSine((p - 0.78) / 0.22);
+            pose.px = lerp(0.6, 0, k);
+          }
+        }
+      },
+      {
+        name: 'wave-hello',
+        duration: 2100,
+        start() {
+          sayLine('hey there.', 2400);
+        },
+        pose(p, pose) {
+          const env = p < 0.18 ? easeOutCubic(p / 0.18) : (p > 0.82 ? easeOutCubic((1 - p) / 0.18) : 1);
+          const wave = Math.sin(p * Math.PI * 5.5);
+          pose.rArmX = lerp(pose.rArmX, -2.55, env);
+          pose.rArmZ = lerp(pose.rArmZ, -0.38 - wave * 0.34, env);
+          pose.headZ = lerp(pose.headZ, 0.14, env);
+          pose.headY = lerp(pose.headY, 0.08, env);
+        }
+      },
+      {
+        name: 'sneak-spam',
+        duration: 2200,
+        start() {
+          sayLine('shift shift shift', 2500);
+        },
+        pose(p, pose) {
+          // Classic crisp crouch-uncrouch rhythm (3 clean sneaks)
+          const cycle = (p * 3) % 1;
+          const crouch = cycle < 0.5 ? 1 : 0;
+          pose.py = lerp(pose.py, pose.py - 1.15, crouch);
+          pose.bodyX = lerp(pose.bodyX, 0.36, crouch);
+          pose.headX = lerp(pose.headX, 0.22, crouch);
+          pose.rArmX = lerp(pose.rArmX, 0.34, crouch);
+          pose.lArmX = lerp(pose.lArmX, 0.34, crouch);
+          pose.rLegX = lerp(pose.rLegX, -0.22, crouch);
+          pose.lLegX = lerp(pose.lLegX, -0.22, crouch);
+        }
+      },
+      {
+        name: 'golden-apple',
+        duration: 2200,
+        start() {
+          sayLine('eating a gapple...', 2600);
+          spawnParticles(14, (i) => ({
+            kind: i % 3 === 0 ? 'star' : 'pixel',
+            text: i % 3 === 0 ? '✦' : '',
+            size: i % 3 === 0 ? 14 : 6 + Math.random() * 3,
+            color: i % 2 === 0 ? '#ffd85c' : '#fff2a8',
+            glow: 'rgba(255, 208, 64, 0.85)',
+            x0: (Math.random() - 0.5) * 70,
+            y0: 35 + Math.random() * 30,
+            x1: (Math.random() - 0.5) * 95,
+            y1: -75 - Math.random() * 55,
+            dur: 1100 + Math.random() * 550,
+            rot: (Math.random() - 0.5) * 160
+          }));
+        },
+        pose(p, pose) {
+          const env = p < 0.16 ? easeOutCubic(p / 0.16) : (p > 0.84 ? easeOutCubic((1 - p) / 0.16) : 1);
+          const chew = Math.sin(p * Math.PI * 10);
+          pose.rArmX = lerp(pose.rArmX, -1.65 + chew * 0.14, env);
+          pose.rArmZ = lerp(pose.rArmZ, 0.28, env);
+          pose.rArmY = lerp(pose.rArmY, -0.25, env);
+          pose.headX = lerp(pose.headX, 0.16 + chew * 0.06, env);
+        }
+      },
+      {
+        name: 'splash-potion',
+        duration: 1900,
+        start() {
+          sayLine('swiftness II. brb.', 2600);
+          scheduleActionTimer(() => {
+            if (!skinViewer) return;
+            spawnParticles(14, (i) => ({
+              kind: i % 2 === 0 ? 'ring' : 'pixel',
+              size: i % 2 === 0 ? 10 + Math.random() * 8 : 5 + Math.random() * 4,
+              color: i % 2 === 0 ? '#3de0cb' : '#d56bff',
+              glow: i % 2 === 0 ? 'rgba(61, 224, 203, 0.7)' : 'rgba(213, 107, 255, 0.7)',
+              x0: (Math.random() - 0.5) * 65,
+              y0: 55 + Math.random() * 20,
+              x1: (Math.random() - 0.5) * 105,
+              y1: -85 - Math.random() * 55,
+              dur: 1100 + Math.random() * 550,
+              s1: 1.15
+            }));
+          }, 480);
+        },
+        pose(p, pose) {
+          if (p < 0.25) {
+            const k = easeOutCubic(p / 0.25);
+            pose.rArmX = lerp(pose.rArmX, -1.35, k);
+            pose.headX = lerp(pose.headX, 0.25, k);
+          } else if (p < 0.48) {
+            const k = easeOutCubic((p - 0.25) / 0.23);
+            pose.rArmX = lerp(-1.35, -0.35, k);
+            pose.headX = lerp(0.25, 0.42, k);
+            pose.bodyX = lerp(0, 0.14, k);
+          } else {
+            const k = easeInOutSine((p - 0.48) / 0.52);
+            pose.headX = lerp(0.42, 0, k);
+            pose.bodyX = lerp(0.14, 0, k);
+          }
+        }
+      },
+      {
+        name: 'crit-hit',
+        duration: 1500,
+        start() {
+          sayLine('crit! *ding*', 2400);
+          scheduleActionTimer(() => {
+            if (!skinViewer) return;
+            spawnParticles(14, (i) => {
+              const angle = Math.random() * Math.PI * 2;
+              const dist = 48 + Math.random() * 68;
+              return {
+                kind: i % 2 === 0 ? 'star' : 'pixel',
+                text: i % 2 === 0 ? '✦' : '',
+                size: i % 2 === 0 ? 16 : 6,
+                color: i % 3 === 0 ? '#ffd85c' : '#fff3b8',
+                glow: 'rgba(255, 224, 102, 0.85)',
+                x0: (Math.random() - 0.5) * 18,
+                y0: -10 + (Math.random() - 0.5) * 18,
+                x1: Math.cos(angle) * dist,
+                y1: Math.sin(angle) * dist,
+                dur: 680 + Math.random() * 340,
+                rot: (Math.random() - 0.5) * 200
+              };
+            });
+          }, 560);
+        },
+        pose(p, pose) {
+          const hop = Math.sin(Math.min(1, p / 0.72) * Math.PI);
+          pose.py += hop * 2.2;
+          if (p < 0.36) {
+            const k = easeOutCubic(p / 0.36);
+            pose.rArmX = lerp(pose.rArmX, -2.35, k);
+            pose.lArmX = lerp(pose.lArmX, 0.35, k);
+            pose.rLegX = lerp(pose.rLegX, -0.35, k);
+            pose.lLegX = lerp(pose.lLegX, 0.28, k);
+          } else if (p < 0.58) {
+            const k = easeOutCubic((p - 0.36) / 0.22);
+            pose.rArmX = lerp(-2.35, -0.25, k);
+            pose.bodyX = lerp(0, 0.22, k);
+            pose.rLegX = lerp(-0.35, 0.15, k);
+            pose.lLegX = lerp(0.28, -0.15, k);
+          }
+        }
+      },
+      {
+        name: 'firework-boost',
+        duration: 2100,
+        start() {
+          sayLine('firework boost ↑', 2500);
+          spawnParticles(16, (i) => ({
+            kind: i % 4 === 0 ? 'star' : 'pixel',
+            text: i % 4 === 0 ? '✧' : '',
+            size: i % 4 === 0 ? 14 : 5 + (i % 3) * 2,
+            color: i % 2 === 0 ? '#ffffff' : '#cfd9e8',
+            glow: 'rgba(220, 232, 250, 0.75)',
+            x0: (Math.random() - 0.5) * 24,
+            y0: 36 + Math.random() * 18,
+            x1: (Math.random() - 0.5) * 65,
+            y1: 105 + Math.random() * 45,
+            dur: 780 + Math.random() * 420,
+            rot: (Math.random() - 0.5) * 140
+          }));
+        },
+        pose(p, pose) {
+          const lift = Math.sin(p * Math.PI);
+          pose.py += lift * 2.15;
+          pose.rx = lerp(pose.rx, 0.28, lift);
+          pose.rArmX = lerp(pose.rArmX, -0.45, lift);
+          pose.lArmX = lerp(pose.lArmX, -0.45, lift);
+          pose.rArmZ = lerp(pose.rArmZ, -0.22, lift);
+          pose.lArmZ = lerp(pose.lArmZ, 0.22, lift);
+          pose.rLegX = lerp(pose.rLegX, 0.18, lift);
+          pose.lLegX = lerp(pose.lLegX, 0.18, lift);
+        }
+      },
+      {
+        name: 'look-around',
+        duration: 2300,
+        start() {
+          sayLine('heard a creeper...', 2500);
+        },
+        pose(p, pose) {
+          let look = 0;
+          if (p < 0.35) {
+            look = -easeInOutSine(p / 0.35) * 0.72;
+          } else if (p < 0.75) {
+            look = lerp(-0.72, 0.72, easeInOutSine((p - 0.35) / 0.4));
+          } else {
+            look = lerp(0.72, 0, easeInOutSine((p - 0.75) / 0.25));
+          }
+          pose.headY = look;
+          pose.bodyY = look * 0.28;
+          pose.ry = -0.32 + look * 0.18;
+        }
+      }
+    ];
+
+    function triggerRandomMcAction() {
+      if (!skinViewer) return;
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * mcActions.length);
+      } while (mcActions.length > 1 && idx === lastActionIndex);
+      lastActionIndex = idx;
+      const action = mcActions[idx];
+      activeAction = {
+        action,
+        start: performance.now()
+      };
+      action.start();
+    }
+
+    function startActionLoop() {
+      stopActionLoop();
+      actionInterval = setInterval(() => {
+        if (!skinViewer) return;
+        triggerRandomMcAction();
+      }, 15000);
+    }
+
+    function stopActionLoop() {
+      if (actionInterval) {
+        clearInterval(actionInterval);
+        actionInterval = null;
+      }
+    }
+
+    function physLoop(now) {
+      if (!skinViewer) return;
+      try {
+        const dt = Math.min(0.05, Math.max(0.001, (now - (lastFrameTime || now)) / 1000));
+        lastFrameTime = now;
+        idleTime += dt;
+
+        const player = skinViewer.playerObject;
+        if (!player) {
+          physRaf = requestAnimationFrame(physLoop);
+          return;
+        }
+
+        const pose = createNeutralPose(idleTime);
+
+        if (activeAction) {
+          const elapsed = now - activeAction.start;
+          const p = Math.min(1, elapsed / activeAction.action.duration);
+          activeAction.action.pose(p, pose);
+          if (p >= 1) {
+            activeAction = null;
+          }
+        }
+
+        applyPoseSmooth(player, player.skin, pose, dt);
+      } catch (e) {
+        console.warn('3D animation tick skipped:', e);
+      }
+      physRaf = requestAnimationFrame(physLoop);
+    }
+
+    function initRagdoll() {
+      if (skinViewer || typeof skinview3d === 'undefined') return;
+
+      const canvas = document.getElementById('skinCanvas');
+      const stage = document.getElementById('ragdollStage');
+      if (!canvas || !stage) return;
+
+      try {
+        const w = stage.clientWidth > 0 ? stage.clientWidth : 360;
+        const h = stage.clientHeight > 0 ? stage.clientHeight : 400;
+
+        skinViewer = new skinview3d.SkinViewer({
+          canvas: canvas,
+          width: w,
+          height: h,
+          skin: 'https://mc-heads.net/skin/D35_4',
+          model: 'default',
+          fov: 50,
+          zoom: 0.92,
+          background: null
+        });
+
+        skinViewer.renderer.setClearColor(0x000000, 0);
+        skinViewer.autoRotate = false;
+        // Keep built-in animation null so our unified controller owns all bones cleanly
+        skinViewer.animation = null;
+
+        // Disable OrbitControls completely
+        if (skinViewer.controls) {
+          skinViewer.controls.enablePan = false;
+          skinViewer.controls.enableZoom = false;
+          skinViewer.controls.enableRotate = false;
+          skinViewer.controls.enabled = false;
+        }
+
+        if (skinViewer.playerObject) {
+          skinViewer.playerObject.rotation.y = -0.32;
+        }
+
+        lastFrameTime = performance.now();
+        idleTime = 0;
+        if (physRaf) cancelAnimationFrame(physRaf);
+        physRaf = requestAnimationFrame(physLoop);
+        startActionLoop();
+        requestAnimationFrame(resizeRagdoll);
+      } catch (e) {
+        console.warn('Failed to initialize 3D character:', e);
+        skinViewer = null;
+      }
+    }
+
+    function resizeRagdoll() {
+      if (!skinViewer) return;
+      try {
+        const stage = document.getElementById('ragdollStage');
+        if (!stage) return;
+        const w = stage.clientWidth > 0 ? stage.clientWidth : 360;
+        const h = stage.clientHeight > 0 ? stage.clientHeight : 400;
+        skinViewer.width = w;
+        skinViewer.height = h;
+      } catch (e) {}
+    }
+
+    function disposeRagdoll() {
+      stopActionLoop();
+      clearActionTimers();
+      clearFxLayer();
+      activeAction = null;
+      if (physRaf) {
+        cancelAnimationFrame(physRaf);
+        physRaf = null;
+      }
+      const bubble = document.getElementById('speechBubble');
+      if (bubble) {
+        bubble.classList.remove('show');
+        clearTimeout(bubble._hide);
+      }
+      if (skinViewer) {
+        try { skinViewer.dispose(); } catch (e) {}
+        skinViewer = null;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (document.getElementById('page-about')?.classList.contains('active')) {
+        resizeRagdoll();
+      }
+    });
+
     function showPage(name) {
       const target = document.getElementById('page-' + name);
+      if (!target) return;
       pages.forEach(p => p.classList.toggle('active', p === target));
       sideButtons.forEach(b => b.classList.toggle('active', b.dataset.nav === name));
-      sidebar.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = 'Menu';
+      if (sidebar) sidebar.classList.remove('open');
+      if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menu';
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
 
       typePage(target);
+
+      if (name === 'about') {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            initRagdoll();
+            resizeRagdoll();
+          }, 40);
+        });
+      } else {
+        disposeRagdoll();
+      }
     }
 
     navTriggers.forEach(el => {
@@ -665,16 +2289,290 @@
       });
     });
 
-    menuBtn.addEventListener('click', () => {
-      const open = sidebar.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? 'Close' : 'Menu';
-    });
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        const open = sidebar.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? 'Close' : 'Menu';
+      });
+    }
 
     // Open initial page and start typing
     const initial = location.hash.replace('#', '');
     const startPage = ['home', 'about', 'work', 'contact'].includes(initial) ? initial : 'home';
     showPage(startPage);
+
+    // ===== Interactive Work Tab: Folder Filters, Item-Lore Modal & Idea Machine =====
+    const projectDetails = {
+      'pie-smp': {
+        title: 'Pie SMP',
+        category: 'minecraft / survival',
+        status: 'FINISHED / LIVE',
+        live: true,
+        desc: 'A shop survival server me and my friend Swashbuckle007 made a year ago. The core server is finished and live, and we are working on adding new plugins and new features weekly.',
+        features: [
+          'Built and maintained together with Swashbuckle007 for a year now',
+          'Full shop survival setup and player-driven economy',
+          'New custom plugins and gameplay features added weekly',
+          'Live server kept fresh with ongoing updates and fixes'
+        ],
+        tags: ['shop survival', 'plugins', 'weekly updates', 'smp']
+      },
+      'mods-modpacks': {
+        title: 'Mods & Modpacks',
+        category: 'minecraft / mods',
+        status: 'SOON',
+        live: false,
+        desc: 'My next step beyond Skript and plugins—building custom Minecraft mods and putting together fun, well-balanced modpacks to play with friends.',
+        features: [
+          'Custom gameplay mods with new items, blocks, and tweaks',
+          'Curated modpacks focused on fun progression and performance',
+          'Balancing configs and recipes so everything fits together',
+          'Coming soon as I dive deeper into modding'
+        ],
+        tags: ['mods', 'modpacks', 'minecraft', 'soon']
+      },
+      'custom-mc-systems': {
+        title: 'Skript & Server Tools',
+        category: 'minecraft / skript',
+        status: 'WIP',
+        live: false,
+        desc: 'Small server-side scripts and config setups built to make Minecraft servers feel smoother and a little more custom.',
+        features: [
+          'Custom chest GUIs and clickable chat menus',
+          'Quick admin/mod helper commands for keeping things chill',
+          'Plugin config tuning so the server stays smooth',
+          'Snippets I write once and reuse everywhere'
+        ],
+        tags: ['skript', 'menus', 'configs', 'tools']
+      },
+      'digital-design': {
+        title: 'Side Experiments',
+        category: 'random / concepts',
+        status: 'MISC',
+        live: false,
+        desc: 'The scratchpad folder—random icons, dark-mode color tests, server branding mockups, and ideas that may or may not turn into real projects.',
+        features: [
+          'Moody overcast palettes & subtle pixel accents',
+          'Draft UI layouts for future Minecraft projects',
+          'Simple logos and header graphics',
+          'Experiments that are mostly just for fun'
+        ],
+        tags: ['ui', 'concepts', 'branding', 'misc']
+      }
+    };
+
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const workCards = document.querySelectorAll('#workGrid .work-card');
+    const wbProjectCount = document.getElementById('wbProjectCount');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.dataset.filter;
+        filterPills.forEach(p => p.classList.toggle('active', p === pill));
+        let visible = 0;
+        workCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+        if (wbProjectCount) {
+          wbProjectCount.textContent = visible + (visible === 1 ? ' note' : ' notes');
+        }
+      });
+    });
+
+    // Project note / inspect modal
+    const modalBackdrop = document.getElementById('projectModalBackdrop');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalCat = document.getElementById('modalCat');
+    const modalStatus = document.getElementById('modalStatus');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalFeatures = document.getElementById('modalFeatures');
+    const modalTags = document.getElementById('modalTags');
+
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      if (!data || !modalBackdrop) return;
+      modalCat.textContent = data.category;
+      modalStatus.textContent = data.status;
+      modalStatus.classList.toggle('live', !!data.live);
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.desc;
+      modalFeatures.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+      modalTags.innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeProjectModal() {
+      if (!modalBackdrop) return;
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    workCards.forEach(card => {
+      card.addEventListener('click', () => openProjectModal(card.dataset.project));
+    });
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeProjectModal);
+    }
+
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeProjectModal();
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Idea machine ("what I'm breaking next") with click counter
+    const wbIdeas = [
+      'A Skript that gives you a pet frog that follows you everywhere.',
+      'Fixing that one CSS div that mysteriously broke on mobile.',
+      'A Pie SMP fishing tournament with completely unfair prizes.',
+      'A custom crafting recipe that turns rotten flesh into something useful.',
+      'A tiny live player-count badge for the sidebar.',
+      'Refactoring a 2am script I definitely did not comment.'
+    ];
+    const wbIdeaText = document.getElementById('wbIdeaText');
+    const wbNextIdeaBtn = document.getElementById('wbNextIdeaBtn');
+    const wbPullCounter = document.getElementById('wbPullCounter');
+    let lastIdeaIdx = -1;
+    let ideaPullCount = 0;
+
+    if (wbNextIdeaBtn && wbIdeaText) {
+      wbNextIdeaBtn.addEventListener('click', () => {
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * wbIdeas.length);
+        } while (wbIdeas.length > 1 && idx === lastIdeaIdx);
+        lastIdeaIdx = idx;
+        ideaPullCount++;
+        if (wbPullCounter) {
+          wbPullCounter.textContent = `pulled ${ideaPullCount}x`;
+        }
+        wbIdeaText.style.opacity = '0';
+        setTimeout(() => {
+          wbIdeaText.textContent = wbIdeas[idx];
+          wbIdeaText.style.opacity = '1';
+        }, 140);
+      });
+    }
+
+    // ===== Fun Contact Tab: Local Clock, Topic Starter, Copy Email & Ping =====
+    const caClock = document.getElementById('caClock');
+    function updateCaClock() {
+      if (!caClock) return;
+      try {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-CA', {
+          timeZone: 'America/Toronto',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        caClock.textContent = `CA · ${timeStr}`;
+      } catch (e) {
+        caClock.textContent = 'CA · ONLINE';
+      }
+    }
+    updateCaClock();
+    setInterval(updateCaClock, 30000);
+
+    const topicTemplates = {
+      mc: {
+        subject: 'Minecraft Project',
+        body: "Hey D35_4 — I've got a Minecraft server/Skript idea I wanted to bounce off you."
+      },
+      web: {
+        subject: 'Website Idea',
+        body: "Hey D35_4 — I'm looking to build a clean website and liked your style."
+      },
+      collab: {
+        subject: 'Collab Idea',
+        body: "Hey D35_4 — want to team up and build something fun together?"
+      },
+      hi: {
+        subject: 'Hey!',
+        body: "Hey D35_4 — just found your site and wanted to say hi."
+      }
+    };
+
+    const topicChips = document.querySelectorAll('#contactTopics .topic-chip');
+    const contactPreview = document.getElementById('contactPreview');
+    const mailtoBtn = document.getElementById('mailtoBtn');
+
+    topicChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const t = topicTemplates[chip.dataset.topic];
+        if (!t) return;
+        topicChips.forEach(c => c.classList.toggle('active', c === chip));
+        if (contactPreview) contactPreview.textContent = `"${t.body}"`;
+        if (mailtoBtn) {
+          mailtoBtn.href = `mailto:hello@example.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+        }
+      });
+    });
+
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    let copyTimer = null;
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'hello@example.com';
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          if (copyFeedback) {
+            copyFeedback.textContent = `copied ${email} to clipboard.`;
+            copyFeedback.classList.add('show');
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => copyFeedback.classList.remove('show'), 2200);
+          }
+        } catch (e) {
+          if (copyFeedback) {
+            copyFeedback.textContent = `email: ${email}`;
+            copyFeedback.classList.add('show');
+          }
+        }
+        document.body.removeChild(temp);
+      });
+    }
+
+    const pingBtn = document.getElementById('pingBtn');
+    const pingLog = document.getElementById('pingLog');
+    const pingReplies = [
+      'pong! (24ms) — currently staring at a Skript error.',
+      'pong! (18ms) — making iced coffee, brb.',
+      'pong! (42ms) — tweaking one CSS pixel for the 9th time.',
+      'pong! (12ms) — online and probably procrastinating.',
+      'pong! (31ms) — testing Pie SMP economy prices.'
+    ];
+    let lastPing = -1;
+
+    if (pingBtn && pingLog) {
+      pingBtn.addEventListener('click', () => {
+        pingLog.textContent = '[pinging D35_4...]';
+        setTimeout(() => {
+          let i;
+          do { i = Math.floor(Math.random() * pingReplies.length); }
+          while (pingReplies.length > 1 && i === lastPing);
+          lastPing = i;
+          pingLog.textContent = pingReplies[i];
+        }, 380);
+      });
+    }
 
     // Background Music & Synced Lyrics
     const audio = document.getElementById('bgAudio');
